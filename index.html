@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise 💌</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffe4ec,#e9e3ff,#dff7ff);
+  color:#222;
+}
+
+.screen{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.hidden{
+  display:none;
+}
+
+.box{
+  width:100%;
+  max-width:450px;
+  text-align:center;
+  animation:appear .8s ease;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:scale(.8);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.big{
+  font-size:80px;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+h1{
+  margin:15px 0;
+}
+
+p{
+  line-height:1.7;
+  color:#666;
+}
+
+button{
+  border:0;
+  border-radius:25px;
+  padding:13px 22px;
+  margin-top:20px;
+  background:#222;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(.92);
+}
+
+/* envelope */
+
+.envelope{
+  font-size:120px;
+  cursor:pointer;
+  animation:bounce 2s infinite;
+}
+
+/* cards */
+
+.cardArea{
+  position:relative;
+  width:100%;
+  height:430px;
+  margin-top:15px;
+}
+
+.card{
+  position:absolute;
+  inset:0;
+  background:white;
+  border-radius:28px;
+  padding:25px 18px;
+  box-shadow:0 15px 40px #0002;
+
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.card.active{
+  display:flex;
+  animation:slide .4s ease;
+}
+
+@keyframes slide{
+  from{
+    opacity:0;
+    transform:translateX(60px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+.icon{
+  font-size:55px;
+  margin-bottom:12px;
+}
+
+.note{
+  width:100%;
+  background:#f5f5f5;
+  border-radius:18px;
+  padding:15px;
+  margin-top:15px;
+  line-height:1.6;
+}
+
+/* chemistry */
+
+.elements{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+}
+
+.element{
+  width:58px;
+  height:58px;
+  border-radius:14px;
+  background:#eee;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.element b{
+  font-size:20px;
+}
+
+.element small{
+  font-size:8px;
+  color:#777;
+}
+
+.result{
+  min-height:28px;
+  margin-top:12px;
+  font-weight:bold;
+}
+
+/* memory */
+
+.memory{
+  width:100%;
+  max-width:300px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+
+.memory button{
+  width:100%;
+  height:55px;
+  margin:0;
+  padding:0;
+  border-radius:12px;
+  background:#eee;
+  color:transparent;
+  box-shadow:none;
+}
+
+.memory button.open,
+.memory button.matched{
+  color:#222;
+  background:#f8f8f8;
+}
+
+/* choices */
+
+.choices{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.choices button{
+  margin:0;
+  background:#eee;
+  color:#222;
+}
+
+/* secret */
+
+input{
+  width:130px;
+  padding:11px;
+  border:2px solid #ddd;
+  border-radius:12px;
+  text-align:center;
+  font-size:16px;
+  margin-top:15px;
+}
+
+/* navigation */
+
+.nav{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+
+.nav button{
+  margin-top:12px;
+}
+
+.back{
+  background:white;
+  color:#222;
+}
+
+/* final */
+
+.finalHeart{
+  font-size:90px;
+  animation:bounce 1.7s infinite;
+}
+
+.signature{
+  margin-top:20px;
+  line-height:1.8;
+  color:#777;
+}
+
+.love{
+  font-size:22px;
+  color:#222;
+}
+
+/* particles */
+
+.particle{
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:500px){
+  .cardArea{
+    height:440px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     OPENING
+========================= -->
+
+<div id="opening" class="screen">
+
+  <div class="box">
+
+    <div class="big">✨</div>
+
+    <h1>Wait... 👀</h1>
+
+    <p>
+      Aapke liye kuch banaya hai.
+      <br>
+      Pehle andar toh aaiye. 😌
+    </p>
+
+    <button onclick="showEnvelope()">
+      Enter →
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     ENVELOPE
+========================= -->
+
+<div id="envelope" class="screen hidden">
+
+  <div class="box">
+
+    <div
+      class="envelope"
+      onclick="openSurprise()">
+      💌
+    </div>
+
+    <h2>Ek secret message hai...</h2>
+
+    <p>Envelope ko tap kijiye 👆</p>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div id="main" class="screen hidden">
+
+  <div class="box">
+
+    <h2>Okay... let's play 👀</h2>
+
+    <p>Swipe bhi kar sakte hain ← →</p>
+
+
+    <div class="cardArea" id="cardArea">
+
+
+      <!-- CARD 1 -->
+
+      <div class="card active">
+
+        <div class="icon">👀</div>
+
+        <h2>First of all...</h2>
+
+        <p>
+          Normal gift dena thoda boring laga.
+          <br><br>
+          Isliye ye chhota sa digital surprise.
+        </p>
+
+        <div class="note">
+          Agar aap smile kar diye,
+          toh mera kaam successful. 😂❤️
+        </div>
+
+      </div>
+
+
+      <!-- CARD 2 -->
+
+      <div class="card">
+
+        <div class="icon">🧪</div>
+
+        <h2>Chemistry Challenge</h2>
+
+        <p>
+          Elements ko correct order mein tap kijiye.
+        </p>
+
+        <div class="elements">
+
+          <div class="element" onclick="chem('I')">
+            <b>I</b>
+            <small>Iodine</small>
+          </div>
+
+          <div class="element" onclick="chem('L')">
+            <b>Li</b>
+            <small>Lithium</small>
+          </div>
+
+          <div class="element" onclick="chem('O')">
+            <b>O</b>
+            <small>Oxygen</small>
+          </div>
+
+          <div class="element" onclick="chem('V')">
+            <b>V</b>
+            <small>Vanadium</small>
+          </div>
+
+          <div class="element" onclick="chem('E')">
+            <b>Er</b>
+            <small>Erbium</small>
+          </div>
+
+          <div class="element" onclick="chem('Y')">
+            <b>Y</b>
+            <small>Yttrium</small>
+          </div>
+
+        </div>
+
+        <div id="chemResult" class="result">
+          ...
+        </div>
+
+        <button onclick="clearChem()">
+          Clear
+        </button>
+
+      </div>
+
+
+      <!-- CARD 3 -->
+
+      <div class="card">
+
+        <div class="icon">🧠</div>
+
+        <h2>Memory Challenge</h2>
+
+        <p>
+          Same emojis ke pairs find kijiye.
+        </p>
+
+        <div id="memory" class="memory"></div>
+
+        <div id="memoryResult" class="result"></div>
+
+      </div>
+
+
+      <!-- CARD 4 -->
+
+      <div class="card">
+
+        <div class="icon">🌚</div>
+
+        <h2>Choose One</h2>
+
+        <p>
+          Aapki choice kya hai?
+        </p>
+
+        <div class="choices">
+
+          <button onclick="choice(1)">
+            😂 Bakchodi
+          </button>
+
+          <button onclick="choice(2)">
+            🍕 Food
+          </button>
+
+          <button onclick="choice(3)">
+            🎬 Movie
+          </button>
+
+          <button onclick="choice(4)">
+            😌 Peace
+          </button>
+
+        </div>
+
+        <div id="choiceResult" class="result"></div>
+
+      </div>
+
+
+      <!-- CARD 5 -->
+
+      <div class="card">
+
+        <div class="icon">🔐</div>
+
+        <h2>Secret Code</h2>
+
+        <p>
+          1–9 mein se secret number guess kijiye.
+        </p>
+
+        <input
+          id="guess"
+          type="number"
+          min="1"
+          max="9"
+          placeholder="?">
+
+        <button onclick="checkNumber()">
+          Unlock 🔓
+        </button>
+
+        <div id="numberResult" class="result"></div>
+
+      </div>
+
+
+      <!-- CARD 6 -->
+
+      <div class="card">
+
+        <div class="icon">😂</div>
+
+        <h2>Little Roast</h2>
+
+        <div class="note">
+
+          Aap kaafi ache hain...
+          <br><br>
+
+          bas kabhi-kabhi
+          <b>dimaag airplane mode</b>
+          pe chala jata hai. 🌚
+
+          <br><br>
+
+          Still approved. 😂❤️
+
+        </div>
+
+        <button onclick="rain()">
+          Okay 😂
+        </button>
+
+      </div>
+
+
+      <!-- CARD 7 -->
+
+      <div class="card">
+
+        <div class="icon">🎲</div>
+
+        <h2>Surprise Me</h2>
+
+        <p>
+          Har click pe random message.
+        </p>
+
+        <div
+          id="randomMessage"
+          class="note">
+          Ready? 👀
+        </div>
+
+        <button onclick="randomMessage()">
+          Surprise ✨
+        </button>
+
+      </div>
+
+
+      <!-- CARD 8 -->
+
+      <div class="card">
+
+        <div class="icon">🎁</div>
+
+        <h2>One Last Thing...</h2>
+
+        <p>
+          Aap yahan tak aa gaye.
+          <br><br>
+          Final surprise ke liye ready?
+        </p>
+
+        <button onclick="finalScreen()">
+          Open 💌
+        </button>
+
+      </div>
+
+
+    </div>
+
+
+    <div class="nav">
+
+      <button
+        class="back"
+        onclick="previous()">
+        ←
+      </button>
+
+      <button onclick="next()">
+        →
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<div id="final" class="screen hidden">
+
+  <div class="box">
+
+    <div class="finalHeart">
+      💗
+    </div>
+
+    <h1>
+      Surprise! 🥹
+    </h1>
+
+    <p>
+
+      Bas itna kehna tha...
+
+      <br><br>
+
+      Aap mere liye special hain.
+      🤍
+
+      <br><br>
+
+      Aur haan,
+      itna effort sirf isliye kiya
+      taaki aap thoda sa smile karein. 😝
+
+    </p>
+
+    <div class="signature">
+
+      Made by Neema Tamang 💌
+
+      <br>
+
+      Bas aapke liye...
+
+      <br>
+
+      <span class="love">
+        I love you 😝❤️
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   SCREEN FUNCTIONS
+========================= */
+
+function showEnvelope(){
+
+  document
+    .getElementById("opening")
+    .classList.add("hidden");
+
+  document
+    .getElementById("envelope")
+    .classList.remove("hidden");
+
+}
+
+
+function openSurprise(){
+
+  document
+    .getElementById("envelope")
+    .classList.add("hidden");
+
+  document
+    .getElementById("main")
+    .classList.remove("hidden");
+
+  rain();
+
+}
+
+
+/* =========================
+   CARD SYSTEM
+========================= */
+
+const cards =
+  document.querySelectorAll(".card");
+
+let current = 0;
+
+
+function showCard(){
+
+  cards.forEach(
+    (card,index)=>{
+
+      card.classList.toggle(
+        "active",
+        index === current
+      );
+
+    }
+  );
+
+}
+
+
+function next(){
+
+  if(current < cards.length - 1){
+
+    current++;
+
+    showCard();
+
+  }
+
+}
+
+
+function previous(){
+
+  if(current > 0){
+
+    current--;
+
+    showCard();
+
+  }
+
+}
+
+
+/* =========================
+   SWIPE
+========================= */
+
+let startX = 0;
+
+const cardArea =
+  document.getElementById("cardArea");
+
+
+cardArea.addEventListener(
+  "touchstart",
+  function(e){
+
+    startX =
+      e.touches[0].clientX;
+
+  }
+);
+
+
+cardArea.addEventListener(
+  "touchend",
+  function(e){
+
+    const endX =
+      e.changedTouches[0].clientX;
+
+    const distance =
+      endX - startX;
+
+    if(Math.abs(distance) > 60){
+
+      if(distance < 0){
+        next();
+      }
+      else{
+        previous();
+      }
+
+    }
+
+  }
+);
+
+
+/* =========================
+   CHEMISTRY
+========================= */
+
+let chemistry = "";
+
+function chem(letter){
+
+  chemistry += letter;
+
+  document
+    .getElementById("chemResult")
+    .textContent =
+    chemistry;
+
+  if(chemistry === "ILOVEYOU"){
+
+    document
+      .getElementById("chemResult")
+      .textContent =
+      "I LOVE YOU ❤️";
+
+    rain();
+
+  }
+
+}
+
+
+function clearChem(){
+
+  chemistry = "";
+
+  document
+    .getElementById("chemResult")
+    .textContent =
+    "...";
+
+}
+
+
+/* =========================
+   MEMORY GAME
+========================= */
+
+const memoryItems = [
+  "🌸","🌸",
+  "⭐","⭐",
+  "💗","💗",
+  "🎁","🎁"
+];
+
+let first = null;
+let second = null;
+let locked = false;
+let matches = 0;
+
+
+function shuffle(array){
+
+  return array.sort(
+    ()=>Math.random()-.5
+  );
+
+}
+
+
+function createMemory(){
+
+  const area =
+    document.getElementById("memory");
+
+  area.innerHTML = "";
+
+  shuffle([...memoryItems])
+    .forEach(
+      emoji=>{
+
+        const button =
+          document.createElement("button");
+
+        button.textContent =
+          emoji;
+
+        button.dataset.value =
+          emoji;
+
+        button.onclick =
+          ()=>flip(button);
+
+        area.appendChild(button);
+
+      }
+    );
+
+}
+
+
+function flip(card){
+
+  if(
+    locked ||
+    card.classList.contains("open") ||
+    card.classList.contains("matched")
+  ){
+    return;
+  }
+
+  card.classList.add("open");
+
+  if(!first){
+
+    first = card;
+
+    return;
+
+  }
+
+  second = card;
+
+  locked = true;
+
+  if(
+    first.dataset.value ===
+    second.dataset.value
+  ){
+
+    first.classList.add("matched");
+    second.classList.add("matched");
+
+    matches++;
+
+    first = null;
+    second = null;
+    locked = false;
+
+    if(matches === 4){
+
+      document
+        .getElementById("memoryResult")
+        .textContent =
+        "Memory OP 😂✨";
+
+      rain();
+
+    }
+
+  }
+  else{
+
+    setTimeout(
+      ()=>{
+
+        first.classList.remove("open");
+        second.classList.remove("open");
+
+        first = null;
+        second = null;
+        locked = false;
+
+      },
+      700
+    );
+
+  }
+
+}
+
+
+createMemory();
+
+
+/* =========================
+   CHOICES
+========================= */
+
+function choice(number){
+
+  const result =
+    document.getElementById(
+      "choiceResult"
+    );
+
+  if(number === 1){
+
+    result.textContent =
+      "Ahaaa! Bakchodi selected. Expected. 😂";
+
+  }
+
+  if(number === 2){
+
+    result.textContent =
+      "Food is always the correct answer. 🍕";
+
+  }
+
+  if(number === 3){
+
+    result.textContent =
+      "Movie + snacks = perfect plan. 🍿";
+
+  }
+
+  if(number === 4){
+
+    result.textContent =
+      "Peace? Respect. 😌";
+
+  }
+
+}
+
+
+/* =========================
+   SECRET NUMBER
+========================= */
+
+const secret =
+  Math.floor(Math.random()*9)+1;
+
+
+function checkNumber(){
+
+  const guess =
+    Number(
+      document.getElementById("guess").value
+    );
+
+  const result =
+    document.getElementById(
+      "numberResult"
+    );
+
+
+  if(!guess){
+
+    result.textContent =
+      "Number guess kijiye 😂";
+
+    return;
+
+  }
+
+
+  if(guess === secret){
+
+    result.textContent =
+      "Unlocked! 🎉";
+
+    rain();
+
+  }
+  else if(guess < secret){
+
+    result.textContent =
+      "Thoda bada 👀";
+
+  }
+  else{
+
+    result.textContent =
+      "Thoda chhota 👀";
+
+  }
+
+}
+
+
+/* =========================
+   RANDOM MESSAGES
+========================= */
+
+const messages = [
+
+  "Aap thode annoying hain... but still cute. 🌚❤️",
+
+  "Aap se baat karna unexpectedly favourite habit ban gaya. 😌",
+
+  "Aap special hain. Bas ego ko zyada boost mat dena. 😂",
+
+  "Aapki smile kaafi dangerous hai. Mood acha kar deti hai. 👀",
+
+  "Honestly... I really like having you around. 🤍",
+
+  "Meri choice itni bhi buri nahi hai. 😝",
+
+  "Aapko irritate karna bhi thoda fun hai. 😂",
+
+  "Okay fine... you are one of my favourite people. ❤️"
+
+];
+
+
+function randomMessage(){
+
+  const box =
+    document.getElementById(
+      "randomMessage"
+    );
+
+  const random =
+    Math.floor(
+      Math.random()*messages.length
+    );
+
+  box.textContent =
+    messages[random];
+
+}
+
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+function finalScreen(){
+
+  document
+    .getElementById("main")
+    .classList.add("hidden");
+
+  document
+    .getElementById("final")
+    .classList.remove("hidden");
+
+  rain();
+
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+function rain(){
+
+  const symbols = [
+    "💗",
+    "✨",
+    "🤍",
+    "⭐",
+    "🌸",
+    "💫"
+  ];
+
+
+  for(
+    let i=0;
+    i<25;
+    i++
+  ){
+
+    setTimeout(
+      ()=>{
+
+        const p =
+          document.createElement("div");
+
+        p.className =
+          "particle";
+
+        p.textContent =
+          symbols[
+            Math.floor(
+              Math.random()*symbols.length
+            )
+          ];
+
+        p.style.left =
+          Math.random()*100+"vw";
+
+        p.style.fontSize =
+          15+Math.random()*20+"px";
+
+        p.style.animationDuration =
+          2.5+Math.random()*2+"s";
+
+        document.body.appendChild(p);
+
+        setTimeout(
+          ()=>p.remove(),
+          5000
+        );
+
+      },
+      i*40
+    );
+
+  }
+
+}
+
+</script>
+
+</body>
+  </html>
